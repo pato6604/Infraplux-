@@ -1,5 +1,7 @@
-dia 15/07/25
-	.) 6 horas = 180 usd
+monto por horas (35 usd)
+
+dia 1 15/07/25
+	.) 6 horas = 210 usd
 
 
 dia 2 16/07/25
