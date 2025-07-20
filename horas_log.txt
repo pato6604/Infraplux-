@@ -7,5 +7,9 @@ dia 1 15/07/25
 dia 2 16/07/25
 	.) 2 horas = 70 usd
 
+dia 3 17/07/25
+	.) 6hs = 210
 
+dia 4 18/07/25
+	.) 5hs = 175
 dia --editar cuando hagas alguna entrada--------
