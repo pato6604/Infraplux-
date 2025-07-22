@@ -1,3 +1,0 @@
-'''
-NI IDEA (averiguar)
-'''

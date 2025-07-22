@@ -1,3 +1,0 @@
-'''
-ARRANCA LA WEB
-'''
