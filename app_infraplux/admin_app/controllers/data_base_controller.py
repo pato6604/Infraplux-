@@ -1,3 +1,5 @@
+# conexión con la base de datos SQLITE3
+
 import sqlite3
 import os
 
