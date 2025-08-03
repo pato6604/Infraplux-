@@ -23,9 +23,6 @@
                 <a href="#" class="nav-btn">Historial</a>
             </nav>
 
-            <div class="logout">
-                <a href="#">Cerrar Sesión</a>
-            </div>
         </aside>
 
         <!-- Contenido principal -->
@@ -37,27 +34,15 @@
                     <span>usuario: nombre, apellido</span>
                 </div>
             </header>
-
-            <!-- Tabla de inventario -->
-            <section class="tabla">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>producto</th>
-                            <th>cantidad</th>
-                            <th>precio</th>
-                            <th>etc</th>
-                            <th>etc.</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Aquí irían los datos -->
-                    </tbody>
-                </table>
-            </section>
         </main>
-
     </div>
+        
+    <h1>Bienvenido, {{ usuario }}</h1>
+    <p>Has iniciado sesión correctamente.</p>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
 </body>
 </html>

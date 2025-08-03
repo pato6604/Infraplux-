@@ -33,18 +33,24 @@ def login():
             flash("Credenciales incorrectas o usuario no registrado")
     return render_template('login.html')
 
-@app.route('/Intranet')
+@app.route('/Intranet') # incia la pagina principal solo si se inicia la sesión
 def pagina_principal():
     if 'usuario' in session:
-        return render_template("idenx.html", usuario=session['usuario'])
+        return render_template("index.html", usuario=session['usuario'])
     else:
         return redirect(url_for('login'))
 
-@app.route('/logout')
-def logout():
+@app.route('/index')
+def index():
+    return render_template('index.html')
+
+
+@app.route('/logout') # cierre de sesión
+def logout(): 
     session.pop('usuario', None)
     flash("Sesión cerrada con éxito.")
     return redirect(url_for('login'))
+
 
 
 if __name__ == '__main__':
