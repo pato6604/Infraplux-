@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insumos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="logo">
+            </div>
+
+            <div class="menu-toggle">☰ Menú</div>
+
+            <nav class="nav">
+                <a href="inventario.html" class="nav-btn">Inventario</a>
+                <a href="pedidos.html" class="nav-btn">Pedidos</a>
+                <a href="insumos.html" class="nav-btn">Insumos</a>
+                <a href="#" class="nav-btn">Historial</a>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="contenido">
+            <header class="encabezado">
+                <h1>Insumos</h1>
+                <div class="usuario">
+                    <div class="avatar"></div>
+                    <span>usuario: nombre, apellido</span>
+                </div>
+            </header>
+
+            
+            <!-- Acá debería ir infomación sobre la tabla insumos, hay que linkearla -->
+
+        </main>
+    </div>
+</body>

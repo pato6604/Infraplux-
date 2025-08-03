@@ -6,38 +6,39 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
+    background-color: #ffffff;
+    color: #111;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
 }
 
+/* contnedor principal ------------- */
 .contenedor {
     display: flex;
     width: 100%;
 }
 
-/* Sidebar ------------------------------------------------------------*/
+/* Sidebar --------------------------*/
 .sidebar {
-    background-color: #1a1a1a;
+    background-color: #111;
     color: #fff;
     width: 220px;
+    height: 100vh; /* Asegura que ocupe toda la altura de la pantalla */
     padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.sidebar .logo img {
-    margin-bottom: 20px;
-    border-radius: 10px;
-}
+
 
 .sidebar .menu-toggle {
     display: none;
     cursor: pointer;
     font-size: 18px;
     margin-bottom: 20px;
+    color: #fff;
 }
 
 .nav {
@@ -45,11 +46,10 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 40px;
 }
 
 .nav-btn {
-    background-color: #333;
+    background-color: red;
     color: #fff;
     padding: 12px;
     text-align: center;
@@ -59,49 +59,52 @@ body {
 }
 
 .nav-btn:hover {
-    background-color: #444;
-}
-
-.logout a:hover {
-    color: #fff;
+    background-color: #b30000;
 }
 
 
-/* Encabezado ---------------------------------------------------------------*/
+/* Encabezado ----------------------*/
 .encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #111;
-    color: #fff;
-    padding: 1rem;
+    background-color: #ffffff;
+    padding: 20px;
+    border-bottom: 2px solid red;
+    border-radius: 0 0 10px 10px;
 }
+
 
 .encabezado h1 {
     font-size: 1.5rem;
+    color: #111;
 }
 
 .usuario {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid #000;
-    padding: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #111;
     background-color: #fff;
     color: #111;
+    border-radius: 6px;
 }
 
 .usuario .avatar {
-    width: 20px;
-    height: 20px;
-    background-color: #8B0000;
+    width: 30px;
+    height: 30px;
+    background-color: red;
     border-radius: 50%;
 }
 
-/* main content  -----------------------------------------------------------------*/
-contenido {
+/* Contenido ---------------------- */
+main.contenido {
     flex-grow: 1;
     padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .encabezado {
@@ -128,17 +131,21 @@ contenido {
     border-radius: 50%;
 }
 
-/* ---------------- Mensaje bienvenida ---------------- */
-h1, p {
-    margin-top: 20px;
-    padding: 0 30px;
+/* Mensaje bienvenida ------------- */
+main.contenido h1,
+main.contenido p,
+main.contenido form {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
-/* ---------------- Botón cerrar sesión ---------------- */
+
+/* Botón cerrar sesión --------------- */
 form button {
     margin: 20px 30px;
     padding: 10px 15px;
-    background-color: #1a1a1a;
+    background-color: #111;
     color: white;
     border: none;
     border-radius: 6px;
@@ -147,10 +154,10 @@ form button {
 }
 
 form button:hover {
-    background-color: #333;
+    background-color: red;
 }
 
-/* ---------------- Responsive ---------------- */
+/* Responsive ---------------------- */
 @media (max-width: 768px) {
     .contenedor {
         flex-direction: column;
@@ -179,7 +186,6 @@ form button:hover {
 }
 
 
-
 /* LOGIN  -----------------------------------------------------------------------------------------------------------------------------*/
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 
@@ -190,14 +196,12 @@ form button:hover {
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
-    background: linear-gradient(to bottom, #000000, #ff0000, #ffffff);
-    color: #222;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #111;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 2rem;
 }
 
 header {
@@ -271,3 +275,7 @@ header p {
     font-weight: bold;
     text-align: center;
 }
+
+
+/* INSUMOS -------------------------------------------------------------------------------------*/
+

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intranet - Inventario</title>
+    <title>Infraplux - Intranet</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -12,14 +12,14 @@
         <!-- Barra lateral -->
         <aside class="sidebar">
             <div class="logo">
-                <img src="Intranet/static/css/infraplux_logo.jpg" alt="logo" width="100" height="120">
+                <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="logo">
             </div>
             <div class="menu-toggle">☰ Menú</div>
 
             <nav class="nav">
-                <a href="#" class="nav-btn">Inventario</a>
-                <a href="#" class="nav-btn">Pedidos</a>
-                <a href="#" class="nav-btn">Insumos</a>
+                <a href="inventario.html" class="nav-btn">Inventario</a>
+                <a href="pedidos.html" class="nav-btn">Pedidos</a>
+                <a href="insumos.html" class="nav-btn">Insumos</a>
                 <a href="#" class="nav-btn">Historial</a>
             </nav>
 
@@ -31,18 +31,18 @@
                 <h1>Inicio</h1>
                 <div class="usuario">
                     <div class="avatar"></div>
-                    <span>usuario: nombre, apellido</span>
+                    <span>usuario: {{usuario.nombre}}, {{usuario.apellido}}</span>
                 </div>
             </header>
+            <section class="bienvenida">
+                <h1> Bienvenido, {{usuario.nombre| capitalize}} {{usuario.apellido| capitalize}}</h1>
+                <p>Has iniciado sesión correctamente.</p>
+
+                <form action="{{url_for('logout')}}" method="post">
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            </section>
         </main>
     </div>
-        
-    <h1>Bienvenido, {{ usuario }}</h1>
-    <p>Has iniciado sesión correctamente.</p>
-
-    <form action="{{ url_for('logout') }}" method="POST">
-        <button type="submit">Cerrar sesión</button>
-    </form>
-
 </body>
 </html>
