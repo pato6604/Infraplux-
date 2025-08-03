@@ -209,3 +209,20 @@ header p {
 .login-form button:hover {
     background-color: #b71c1c;
 }
+
+.flash-messages {
+    margin-top: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.flash-messages li {
+    background-color: #ffdddd;
+    color: #a94442;
+    border: 1px solid #f5c6cb;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
