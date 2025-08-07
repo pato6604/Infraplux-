@@ -66,7 +66,43 @@
                             <input type="text" name="cliente" required><br>
 
                             <label for="monto">Monto:</label>
-                            <input type="text" name="monto" required><br>
+                            <input type="text" name="monto" id="monto" required><br>
+                                <script>
+                                        document.addEventListener('DOMContentLoaded', () => {
+                                            const montoInput = document.getElementById('monto');
+                                            let valorNumerico = ''; // Guarda el valor como string numérico sin formato
+
+                                            montoInput.addEventListener('keydown', function (e) {
+                                                // Si la tecla no es número ni backspace, no hace nada
+                                                if (!e.key.match(/^\d$/) && e.key !== 'Backspace') {
+                                                    e.preventDefault();
+                                                    return;
+                                                }
+
+                                                if (e.key === 'Backspace') {
+                                                    // Eliminar el último dígito
+                                                    valorNumerico = valorNumerico.slice(0, -1);
+                                                } else {
+                                                    // Agregar nuevo dígito al final
+                                                    valorNumerico += e.key;
+                                                }
+
+                                                // Evitar que el input escriba el carácter crudo
+                                                e.preventDefault();
+
+                                                // Convertir a número
+                                                const numero = parseInt(valorNumerico || '0', 10);
+
+                                                // Formatear como moneda
+                                                montoInput.value = numero.toLocaleString('es-AR', {
+                                                    style: 'currency',
+                                                    currency: 'ARS',
+                                                    minimumFractionDigits: 2,
+                                                    maximumFractionDigits: 2
+                                                });
+                                            });
+                                        });
+                                    </script>
 
                             <label for="metodo_pago">Método de pago:</label>
                             <select name="metodo_pago">
@@ -110,7 +146,6 @@
                             }
                         });
                     </script>
-
 
                 <button class="btn-pedido">Eliminar pedido</button>
                 <button class="btn-pedido">Modificar pedido</button>
@@ -157,6 +192,5 @@
         </main>
     </div>
     
-<script src="{{ url_for('static', filename='js/filtros.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='js/filtros.js') }}"></script>
 </body>
