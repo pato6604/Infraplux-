@@ -18,3 +18,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Podés agregar más funciones acá (menú, validaciones, etc.)
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('modalNuevoPedido');
+  const btnAbrir = document.getElementById('btnNuevoPedido');
+  const btnCerrar = document.getElementById('cerrarModal');
+
+  btnAbrir.addEventListener('click', () => {
+    modal.style.display = 'block';
+  });
+
+  btnCerrar.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', function (event) {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+});
+
+document.querySelector('.btn-pedido').addEventListener('click', function() {
+    document.getElementById('modalNuevoPedido').style.display = 'block';
+});
+
+document.getElementById('cerrarModal').addEventListener('click', function() {
+    document.getElementById('modalNuevoPedido').style.display = 'none';
+});

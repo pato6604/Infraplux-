@@ -109,6 +109,41 @@ def pedidos():
     datos = obtener_pedidos()
     return render_template('pedidos.html', datos = datos)
 
+@app.route('/crear_pedido', methods = ['POST'])
+def crear_pedido():
+    realizado = request.form.get('realizado')
+    fecha = request.form['fecha']
+    tipo = request.form['tipo']
+    cliente = request.form['cliente']
+    monto = request.form['monto']
+    metodo_pago = request.form['metodo_pago']
+    detalle = request.form['detalle']
+    encargado_envio = request.form.get('encargado_envio')
+    estado = request.form['estado']
+
+    with sqlite3.connect('app_infraplux/database/tester.db') as conn:
+        conn = sqlite3.connect('app_infraplux/database/tester.db')
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO pedidos (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado))
+
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('mostrar_pedidos'))
+
+@app.route('/pedidos')
+def mostrar_pedidos():
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM pedidos')
+    pedidos = cursor.fetchall()
+    conn.close()
+
+    return render_template('pedidos.html', pedidos=pedidos)
+
 # --------------------------------------------------------------
 
 @app.route('/insumos') # pantalla insumos
