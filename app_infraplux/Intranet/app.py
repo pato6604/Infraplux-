@@ -145,10 +145,40 @@ def mostrar_pedidos():
     return render_template('pedidos.html', pedidos=pedidos)
 
 # --------------------------------------------------------------
+#------------------------------INSUMOS ---------------------------------------------------------#
 
-@app.route('/insumos') # pantalla insumos
+def obtener_insumos():
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    conn.row_factory = sqlite3.Row  # permite acceder a las columnas como diccionario
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Insumos")
+    insumos = cursor.fetchall()
+    conn.close()
+    return insumos
+
+# Ruta principal para visualizar insumos (con o sin búsqueda)
+@app.route('/insumos')
 def insumos():
-    return render_template('insumos.html')
+    busqueda = request.args.get('busqueda', '').strip()
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    if busqueda:
+        cursor.execute(
+            """
+            SELECT * FROM Insumos
+            WHERE proveedor LIKE ? OR producto LIKE ? OR contacto LIKE ?
+            """, (f'%{busqueda}%', f'%{busqueda}%', f'%{busqueda}%')
+        )
+        insumos = cursor.fetchall()
+        conn.close()
+    else:
+        conn.close()
+        insumos = obtener_insumos()
+
+    return render_template('insumos.html', insumos=insumos)
+
 
 
 # --------------------------------------------------------------

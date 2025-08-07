@@ -31,9 +31,47 @@
                 <h1>Insumos</h1>
             </header>
 
+            <section class="buscador-insumos">
+                <form action="{{ url_for('insumos') }}" method="get">
+                    <input type="text" name="busqueda" placeholder="Buscar insumo..." class="input-busqueda">
+                </form>
+            </section>
             
-            <!-- Acá debería ir infomación sobre la tabla insumos, hay que linkearla -->
+            <section>
+                <div class="tabla-container">
+                    <table class="tabla-pedidos">
+                        <thead>
+                            <tr>
+                                <th> Proveedor </th>
+                                <th> Producto </th>
+                                <th> Cantidad </th>
+                                <th> Contacto </th>
+                                <th> Fecha realizado </th>
+                                <th> Llegada estimada </th>
+                                <th> Monto </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!----filas de los datos provenientes de la base-->
+                            {% for pedido in insumos %}
+                            <tr>
+                                <td> {{pedido.proveedor}} </td>
+                                <td> {{pedido.producto}} </td>
+                                <td> {{pedido.cantidad}} </td>
+                                <td> {{pedido.contacto}} </td>
+                                <td> {{pedido.fecha_realizado}} </td>
+                                <td> {{pedido.llegada_estimada}} </td>
+                                <td> {{pedido.monto}} </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                     </table>
+                </div>
+            </section>
 
         </main>
     </div>
+    
+    <script src="{{ url_for('static', filename='js/filtros.js') }}"></script>
 </body>
