@@ -4,19 +4,21 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #ffffff;
     color: #111;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    margin: 0;
+    padding: 0;
 }
 
 /* contnedor principal ------------- */
 .contenedor {
     display: flex;
-    width: 100%;
+    min-height: 100vh;
 }
 
 /* Sidebar --------------------------*/
@@ -24,20 +26,29 @@ body {
     background-color: #111;
     color: #fff;
     width: 220px;
-    height: 100vh; /* Asegura que ocupe toda la altura de la pantalla */
-    padding: 20px;
+    padding: 30px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: column;
+    gap: 40px; /* espacio entre logo y menú */
+    flex-shrink: 0;
 }
 
-
+.sidebar .logo img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 2px solid red;
+    background-color: white;
+    padding: 4px;
+}
 
 .sidebar .menu-toggle {
     display: none;
     cursor: pointer;
     font-size: 18px;
-    margin-bottom: 20px;
     color: #fff;
 }
 
@@ -45,23 +56,32 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 25px;
 }
 
 .nav-btn {
-    background-color: red;
-    color: #fff;
-    padding: 12px;
+    background-color: #b30000;
+    color: white;
+    padding: 12px 8px;
     text-align: center;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    font-weight: bold;
     transition: background 0.3s;
+    font-size: 14px;
+    line-height: 1.2;
 }
 
 .nav-btn:hover {
     background-color: #b30000;
 }
 
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: white;
+    overflow-x: auto;
+}
 
 /* Encabezado ----------------------*/
 .encabezado {
@@ -78,6 +98,11 @@ body {
 .encabezado h1 {
     font-size: 1.5rem;
     color: #111;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 .usuario {
@@ -277,5 +302,135 @@ header p {
 }
 
 
-/* INSUMOS -------------------------------------------------------------------------------------*/
+/* PEDIDOS ------------------------------------------------------------------------------------------------------------------------------*/
 
+.buscador-pedidos {
+    margin: 20px 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.buscador-pedidos form {
+    display: flex;
+    gap: 10px;
+}
+
+.input-busqueda {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    width: 200px;
+}
+
+.btn-buscar {
+    padding: 8px 12px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-buscar:hover {
+    background-color: #555;
+}
+
+
+.acciones-pedidos {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-pedido {
+    background-color: #111;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.tabla-pedidos table {
+    width: 100%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+.tabla-pedidos th:not(:last-child),
+.tabla-pedidos td:not(:last-child) {
+    border: 1px solid #111;
+    padding: 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabla-pedidos th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.tabla-container {
+    overflow-x: auto;
+}
+
+
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .buscador-pedidos {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .btn-buscar, .input-busqueda {
+        font-size: 14px;
+    }
+
+    .titulo-pagina {
+        font-size: 20px;
+    }
+}

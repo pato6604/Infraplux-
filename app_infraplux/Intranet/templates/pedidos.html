@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='logo.jpg') }}" alt="logo">
+            </div>
+
+            <div class="menu-toggle">☰ Menú</div>
+
+            <nav class="nav">
+                <a href="{{ url_for('inventario') }}" class="nav-btn">Inventario</a>
+                <a href="{{ url_for('pedidos') }}" class="nav-btn">Pedidos</a>
+                <a href="{{ url_for('insumos') }}" class="nav-btn">Insumos</a>
+                <a href="{{ url_for('calcuadora') }}" class="nav-btn">Calculadora de presupuesto </a>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="main_content">
+            <header class="encabezado">
+                <h1 class="titulo-pagina">Pedidos</h1>
+            </header>
+
+            <section class="buscador-pedidos">
+                <form action="{{ url_for('pedidos') }}" method="get">
+                    <input type="text" name="busqueda" placeholder="Buscar pedido..." class="input-busqueda">
+                </form>
+            </section>
+
+            <section class="acciones-pedidos">
+                <button class="btn-pedido">Nuevo pedido</button>
+                <button class="btn-pedido">Eliminar pedido</button>
+                <button class="btn-pedido">Modificar pedido</button>
+            </section>
+
+            <section>
+                <div class="tabla-container">
+                    <table class="tabla-pedidos">
+                        <thead>
+                            <tr>
+                                <th> ID </th>
+                                <th>Realizado por</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Cliente</th>
+                                <th>Monto</th>
+                                <th>Método de pago</th>
+                                <th>Detalle</th>
+                                <th>Encargado_envío</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!----filas de los datos provenientes de la base-->
+                            {% for pedido in datos %}
+                            <tr>
+                                <td> {{pedido.ID}} </td>
+                                <td> {{pedido.Realizado}} </td>
+                                <td> {{pedido.Fecha}} </td>
+                                <td> {{pedido.Tipo}} </td>
+                                <td> {{pedido.Cliente}} </td>
+                                <td> {{pedido.Monto}} </td>
+                                <td> {{pedido.Metodo_pago}} </td>
+                                <td> {{pedido.Detalle}} </td>
+                                <td> {{pedido.Encargado_envio}} </td>
+                                <td> {{pedido.Estado}} </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                     </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+<script src="{{ url_for('static', filename='js/filtros.js') }}"></script>
+
+</body>

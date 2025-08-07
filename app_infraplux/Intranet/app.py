@@ -39,7 +39,6 @@ def login():
     return render_template('login.html')
 
 
-
 @app.route('/Intranet') # incia la pagina principal solo si se inicia la sesión
 def pagina_principal():
     if 'usuario' in session:
@@ -75,6 +74,71 @@ def logout():
     session.pop('usuario', None)
     flash("Sesión cerrada con éxito.")
     return redirect(url_for('login'))
+# --------------------------------------------------------------
+
+#------------------------------PEDIDOS ---------------------------------------------------------#
+
+def obtener_pedidos():
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    conn.row_factory = sqlite3.Row # accede como diccionario
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Pedidos")
+    pedidos = cursor.fetchall()
+    conn.close()
+    return pedidos
+
+@app.route('/pedidos') # carga pantalla pedidos
+def pedidos():
+    busqueda = request.args.get('busqueda', '').strip()
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    if busqueda:
+        cursor.execute(
+            """
+            SELECT * FROM Pedidos
+            WHERE Cliente LIKE ? OR Estado LIKE ? OR Encargado_envio LIKE ?
+            """, (f'%{busqueda}%',f'%{busqueda}%', f'%{busqueda}%')
+            )
+    else:
+        cursor.execute("SELECT * FROM Pedidos")
+
+    
+    conn.close()
+    datos = obtener_pedidos()
+    return render_template('pedidos.html', datos = datos)
+
+# --------------------------------------------------------------
+
+@app.route('/insumos') # pantalla insumos
+def insumos():
+    return render_template('insumos.html')
+
+
+# --------------------------------------------------------------
+
+@app.route('/invenario') #pantalla inventario
+def inventario():
+    return render_template('inventario.html')
+
+
+# --------------------------------------------------------------
+
+@app.route('/calculadora') #pantalla calcuadora de presupuesto
+def calcuadora():
+    return render_template('calculadora.html')
+
+
+
+
+
+
+
+
+
+
+
 
 
 

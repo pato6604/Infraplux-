@@ -12,16 +12,16 @@
         <!-- Barra lateral -->
         <aside class="sidebar">
             <div class="logo">
-                <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="logo">
+                <img src="{{ url_for('static', filename='logo.jpg') }}" alt="logo">
             </div>
 
             <div class="menu-toggle">☰ Menú</div>
 
             <nav class="nav">
-                <a href="inventario.html" class="nav-btn">Inventario</a>
-                <a href="pedidos.html" class="nav-btn">Pedidos</a>
-                <a href="insumos.html" class="nav-btn">Insumos</a>
-                <a href="#" class="nav-btn">Historial</a>
+                <a href="{{ url_for('inventario') }}" class="nav-btn">Inventario</a>
+                <a href="{{ url_for('pedidos') }}" class="nav-btn">Pedidos</a>
+                <a href="{{ url_for('insumos') }}" class="nav-btn">Insumos</a>
+                <a href="{{ url_for('calcuadora') }}" class="nav-btn">Calculadora de presupuesto </a>
             </nav>
         </aside>
 
@@ -29,10 +29,6 @@
         <main class="contenido">
             <header class="encabezado">
                 <h1>Insumos</h1>
-                <div class="usuario">
-                    <div class="avatar"></div>
-                    <span>usuario: nombre, apellido</span>
-                </div>
             </header>
 
             
