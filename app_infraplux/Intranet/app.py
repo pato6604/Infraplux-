@@ -128,6 +128,12 @@ def crear_pedido():
             INSERT INTO pedidos (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """, (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado))
 
+        
+        cursor.execute("""
+            INSERT INTO ingresos (monto, detalle, tipo, fecha)
+            VALUES (?, ?, ?, ?)
+                """, (monto, detalle, tipo, fecha))
+
 
     conn.commit()
     conn.close()
