@@ -1,1 +1,0 @@
-#CONSTRUCTOR (ni idea, detallar xd)

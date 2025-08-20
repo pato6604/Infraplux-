@@ -5,7 +5,7 @@ import sys
 import os
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash, session
-from app_infraplux.admin_app.controllers.usuarios_controller import verificar_usuario
+from app_infraplux.conect.controllers.usuarios_controller import verificar_usuario
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'app_infraplux')))
 
@@ -69,7 +69,7 @@ def verificar_usuario(email, dni):
         return None
 
 
-@app.route('/logout') # cierre de sesión
+@app.route('/logout', methods = ['POST']) # cierre de sesión
 def logout(): 
     session.pop('usuario', None)
     flash("Sesión cerrada con éxito.")
@@ -99,15 +99,17 @@ def pedidos():
             """
             SELECT * FROM Pedidos
             WHERE Cliente LIKE ? OR Estado LIKE ? OR Encargado_envio LIKE ?
+            ORDER BY id DESC
             """, (f'%{busqueda}%',f'%{busqueda}%', f'%{busqueda}%')
             )
     else:
-        cursor.execute("SELECT * FROM Pedidos")
+        cursor.execute("SELECT * FROM Pedidos ORDER BY id DESC")
 
     
+    pedidos = obtener_pedidos()
     conn.close()
-    datos = obtener_pedidos()
-    return render_template('pedidos.html', datos = datos)
+
+    return render_template('pedidos.html', pedidos=pedidos)
 
 @app.route('/crear_pedido', methods = ['POST'])
 def crear_pedido():
@@ -121,16 +123,15 @@ def crear_pedido():
     encargado_envio = request.form.get('encargado_envio')
     estado = request.form['estado']
 
-    with sqlite3.connect('app_infraplux/database/tester.db') as conn:
-        conn = sqlite3.connect('app_infraplux/database/tester.db')
-        cursor = conn.cursor()
-        cursor.execute("""
-            INSERT INTO pedidos (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado))
+    conn = sqlite3.connect('app_infraplux/database/tester.db')
+    cursor = conn.cursor()
+    cursor.execute("""
+        INSERT INTO pedidos (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (realizado, fecha, tipo, cliente, monto, metodo_pago, detalle, encargado_envio, estado))
 
         
-        cursor.execute("""
-            INSERT INTO ingresos (monto, detalle, tipo, fecha)
+    cursor.execute("""
+        INSERT INTO ingresos (monto, detalle, tipo, fecha)
             VALUES (?, ?, ?, ?)
                 """, (monto, detalle, tipo, fecha))
 
@@ -138,17 +139,14 @@ def crear_pedido():
     conn.commit()
     conn.close()
 
-    return redirect(url_for('mostrar_pedidos'))
+    flash('Pedido creado con éxito!', 'success')
+    return redirect(url_for('pedidos'))
 
-@app.route('/pedidos')
+@app.route('/pedidos_mostrar')
 def mostrar_pedidos():
-    conn = sqlite3.connect('app_infraplux/database/tester.db')
-    cursor = conn.cursor()
-    cursor.execute('SELECT * FROM pedidos')
-    pedidos = cursor.fetchall()
-    conn.close()
+    pedidos = obtener_pedidos()
+    return render_template('pedidos.html', datos=pedidos)
 
-    return render_template('pedidos.html', pedidos=pedidos)
 
 # --------------------------------------------------------------
 #------------------------------INSUMOS ---------------------------------------------------------#
