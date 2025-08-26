@@ -1,0 +1,15 @@
+<h2>Seguimiento de pedido</h2>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    <label for="dni">DNI:</label>
+    <input type="text" name="dni" required><br><br>
+
+    <label for="codigo_envio">Código de envío:</label>
+    <input type="text" name="codigo_envio" required><br><br>
+
+    <button type="submit">Buscar</button>
+</form>

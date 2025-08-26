@@ -6,6 +6,8 @@ import os
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from app_infraplux.conect.controllers.usuarios_controller import verificar_usuario
+from pedidos_utils import crear_pedido
+
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'app_infraplux')))
 
@@ -147,6 +149,27 @@ def mostrar_pedidos():
     pedidos = obtener_pedidos()
     return render_template('pedidos.html', datos=pedidos)
 
+@app.route('/seguimieneto', methods = ['GET', 'POST'])
+def seguimiento():
+    if request.method == "POST":
+        dni = request.form["dni"]
+        codigo = request.form["codigo_envio"]
+
+        conn = sqlite3.connect("database/tester.db")
+        cursor = conn.cursor()
+        cursor.execute("SELECT Estado, Fecha FROM Pedidos WHERE Cliente=? AND codigo_envio=?", (dni, codigo))
+        pedido = cursor.fetchone()
+        conn.close()
+
+        if pedido:
+            return render_template("seguimiento_resultado.html", pedido = pedido, codigo = codigo)
+        else: 
+            return render_template("seguimiento.html", error="No se encontró el pedido")
+
+    return render_template("seguimiento.html")
+
+# 'segumiento.html' -> formulario con DNI y el codigo_envio
+#'seguimiento_resultado.html' -> mmuestra el estado del pedido
 
 # --------------------------------------------------------------
 #------------------------------INSUMOS ---------------------------------------------------------#
